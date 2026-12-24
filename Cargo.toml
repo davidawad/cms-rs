@@ -1,0 +1,29 @@
+[package]
+name = "cms"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Read Medicare spending, use and opioid prescribing by state or county from data.cms.gov in Rust with no API key."
+readme = "README.md"
+repository = "https://github.com/davidawad/cms-rs"
+categories = ["api-bindings"]
+publish = false
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde_json = "1"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+dbg_macro = "warn"
+todo = "warn"
+redundant_clone = "warn"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
